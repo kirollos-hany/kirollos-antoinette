@@ -360,12 +360,17 @@
   </main>
 
   <script>
+    let isOpened = false;
+
     function openInvitation() {
+      if (isOpened) return; // علشان ميتنفذش مرتين لو داس في نفس الوقت
+      isOpened = true;
+    
       const env = document.getElementById('envelope');
       const stage = document.getElementById('envelopeStage');
       const card = document.getElementById('invitationCard');
       const video = document.getElementById('inviteVideo');
-
+    
       env.classList.add('open');
       setTimeout(() => {
         stage.style.display = 'none';
@@ -373,6 +378,11 @@
         video.play().catch(() => {});
       }, 650);
     }
+    
+    // يفتح تلقائياً بعد 5 ثواني لو محدش داس على الظرف
+    setTimeout(() => {
+      openInvitation();
+    }, 5000);
 
     const eventDate = new Date('January 9, 2027 18:00:00 GMT+0200').getTime();
     function updateCountdown() {
