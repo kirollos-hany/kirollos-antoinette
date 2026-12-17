@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kirollos &amp; Antoinette | Engagement Invitation</title>
+
+  <!-- Open Graph / WhatsApp Preview -->
+  <meta property="og:title" content="Kirollos &amp; Antoinette | Engagement Invitation" />
+  <meta property="og:description" content="You are cordially invited to celebrate our engagement on Saturday, January 9, 2027 at 6:00 PM at St. George Church, El Zawya El Hamra." />
+  <meta property="og:image" content="preview.jpg" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Kirollos &amp; Antoinette | Engagement Invitation" />
+  <meta name="twitter:description" content="You are cordially invited to celebrate our engagement on January 9, 2027 at 6:00 PM." />
+  <meta name="twitter:image" content="preview.jpeg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --cream: #fcf7f2;
+      --blush: #f3d5db;
+      --rose: #d98fa0;
+      --brown: #4a352f;
+      --gold: #c6a15b;
+      --envelope: #f6e7e3;
+      --envelope-dark: #ebd4ce;
+      --shadow: 0 20px 50px rgba(74, 53, 47, 0.16);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: radial-gradient(circle at top, #fffaf6 0%, #f8ece8 100%);
+      color: var(--brown);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow-x: hidden;
+    }
+
+    /* Envelope View */
+    .stage {
+      width: 100%;
+      max-width: 460px;
+      perspective: 1200px;
+    }
+
+    .envelope-wrapper {
+      position: relative;
+      width: 100%;
+      height: 300px;
+      margin: 40px auto;
+      cursor: pointer;
+      transition: transform 0.6s ease, opacity 0.6s ease;
+    }
+
+    .envelope-wrapper:hover .envelope-base {
+      transform: translateY(-4px);
+    }
+
+    .envelope-base {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background: var(--envelope);
+      border-radius: 10px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      transition: transform 0.4s ease;
+    }
+
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 60%;
+      background: var(--envelope-dark);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top;
+      transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 4;
+    }
+
+    .envelope-wrapper.open .envelope-flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+
+    .envelope-pocket {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #f4dfd9 50%, #efd2ca 50%);
+      clip-path: polygon(0 100%, 0 38%, 50% 68%, 100% 38%, 100% 100%);
+      z-index: 3;
+    }
+
+    .wax-seal {
+      position: absolute;
+      top: 52%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #e7a5b3, #b96d7f);
+      border: 3px solid rgba(255, 255, 255, 0.55);
+      box-shadow: 0 8px 20px rgba(74, 53, 47, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Great Vibes', cursive;
+      font-size: 30px;
+      color: #fff;
+      z-index: 5;
+      transition: transform 0.4s ease, opacity 0.4s ease;
+    }
+
+    .envelope-wrapper.open .wax-seal {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.7);
+    }
+
+    .tap-hint {
+      text-align: center;
+      font-size: 13px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--rose);
+      margin-top: -16px;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 0.6; }
+      50% { opacity: 1; }
+    }
+
+    /* Invitation Card */
+    .invitation-card {
+      display: none;
+      width: 100%;
+      max-width: 480px;
+      background: var(--cream);
+      border: 1px solid rgba(198, 161, 91, 0.35);
+      border-radius: 18px;
+      padding: 32px 24px;
+      box-shadow: var(--shadow);
+      text-align: center;
+      animation: cardReveal 0.9s ease forwards;
+    }
+
+    @keyframes cardReveal {
+      from { opacity: 0; transform: translateY(28px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .script-title {
+      font-family: 'Great Vibes', cursive;
+      font-size: 52px;
+      color: var(--brown);
+      line-height: 1.05;
+      margin-bottom: 4px;
+    }
+
+    .names {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 30px;
+      font-weight: 600;
+      color: var(--rose);
+      margin: 8px 0 20px;
+    }
+
+    .video-frame {
+      position: relative;
+      width: 100%;
+      max-width: 300px;
+      aspect-ratio: 9 / 16;
+      margin: 0 auto 24px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 4px solid #fff;
+      box-shadow: 0 12px 30px rgba(74, 53, 47, 0.16);
+      background: #000;
+    }
+
+    .video-frame video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .details-box {
+      background: #fff;
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 20px;
+      border: 1px solid rgba(217, 143, 160, 0.25);
+    }
+
+    .detail-row {
+      margin-bottom: 10px;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .detail-row:last-child { margin-bottom: 0; }
+    .detail-label {
+      font-weight: 600;
+      color: var(--gold);
+      text-transform: uppercase;
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      display: block;
+    }
+
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .time-box {
+      background: var(--envelope);
+      border-radius: 10px;
+      padding: 10px 4px;
+    }
+
+    .time-val {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 26px;
+      font-weight: 600;
+      color: var(--brown);
+      display: block;
+    }
+
+    .time-lbl {
+      font-size: 10px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--rose);
+    }
+
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 18px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .btn:hover { transform: translateY(-1px); opacity: 0.94; }
+
+    .btn-primary {
+      background: var(--rose);
+      color: #fff;
+    }
+
+    .btn-secondary {
+      background: #fff;
+      color: var(--brown);
+      border: 1px solid var(--rose);
+    }
+
+    .footer-note {
+      margin-top: 20px;
+      font-size: 12px;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      color: #8a7069;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="stage" id="envelopeStage">
+    <div class="envelope-wrapper" id="envelope" onclick="openInvitation()">
+      <div class="envelope-base">
+        <div class="envelope-flap"></div>
+        <div class="envelope-pocket"></div>
+        <div class="wax-seal">K&amp;A</div>
+      </div>
+    </div>
+    <p class="tap-hint">Tap the seal to open invitation</p>
+  </div>
+
+  <main class="invitation-card" id="invitationCard">
+    <p class="eyebrow">You Are Cordially Invited To Our</p>
+    <h1 class="script-title">Engagement</h1>
+    <div class="names">Kirollos &amp; Antoinette</div>
+
+    <div class="video-frame">
+      <video id="inviteVideo" controls playsinline poster="preview.jpg">
+        <source src="engagement.mp4" type="video/mp4" />
+        Your browser does not support the video tag.
+      </video>
+    </div>
+
+    <div class="countdown" id="countdown">
+      <div class="time-box"><span class="time-val" id="days">00</span><span class="time-lbl">Days</span></div>
+      <div class="time-box"><span class="time-val" id="hours">00</span><span class="time-lbl">Hours</span></div>
+      <div class="time-box"><span class="time-val" id="minutes">00</span><span class="time-lbl">Mins</span></div>
+      <div class="time-box"><span class="time-val" id="seconds">00</span><span class="time-lbl">Secs</span></div>
+    </div>
+
+    <div class="details-box">
+      <div class="detail-row">
+        <span class="detail-label">Date &amp; Time</span>
+        Saturday, January 9, 2027 &bull; 6:00 PM
+      </div>
+      <div class="detail-row">
+        <span class="detail-label">Location</span>
+        St. George Church, El Zawya El Hamra, Cairo
+      </div>
+    </div>
+
+    <div class="actions">
+      <a class="btn btn-primary" href="https://maps.app.goo.gl/Zb9DFC663fLTRqq76" target="_blank" rel="noopener">
+        Open Church Location (Google Maps)
+      </a>
+      <a class="btn btn-secondary" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Kirollos+%26+Antoinette+Engagement&dates=20270109T160000Z/20270109T190000Z&details=Join+us+to+celebrate+our+engagement!&location=St.+George+Church,+El+Zawya+El+Hamra,+Cairo" target="_blank" rel="noopener">
+        Add to Google Calendar
+      </a>
+    </div>
+
+    <p class="footer-note">We can&rsquo;t wait to celebrate this special day with you!</p>
+  </main>
+
+  <script>
+    function openInvitation() {
+      const env = document.getElementById('envelope');
+      const stage = document.getElementById('envelopeStage');
+      const card = document.getElementById('invitationCard');
+      const video = document.getElementById('inviteVideo');
+
+      env.classList.add('open');
+      setTimeout(() => {
+        stage.style.display = 'none';
+        card.style.display = 'block';
+        video.play().catch(() => {});
+      }, 650);
+    }
+
+    const eventDate = new Date('January 9, 2027 18:00:00 GMT+0200').getTime();
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const diff = eventDate - now;
+      if (diff <= 0) {
+        document.getElementById('countdown').innerHTML = '<div style="grid-column: span 4; font-weight:600; color: var(--rose);">Today is the big day!</div>';
+        return;
+      }
+      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      const s = Math.floor((diff % (1000 * 60)) / 1000);
+      document.getElementById('days').textContent = String(d).padStart(2, '0');
+      document.getElementById('hours').textContent = String(h).padStart(2, '0');
+      document.getElementById('minutes').textContent = String(m).padStart(2, '0');
+      document.getElementById('seconds').textContent = String(s).padStart(2, '0');
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  </script>
+</body>
+</html>
